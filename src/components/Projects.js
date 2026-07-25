@@ -6,12 +6,12 @@ import './Projects.css';
 const Projects = () => {
   const projects = [
     {
-      title: 'Greek Life Mobile App',
-      description: 'Co-founded and built a multi-campus social platform for fraternities, sororities, and clubs. Implemented authentication, map-based discovery, QR ticketing, file storage, and payments. Developed full UI/UX system and coordinated launch strategy for Fall 2026.',
+      title: 'Gated',
+      description: 'Co-founded and built Gated, a multi-campus social platform for fraternities, sororities, and clubs. Implemented authentication, map-based discovery, QR ticketing, file storage, and payments. Developed full UI/UX system and coordinated launch strategy for Fall 2026.',
       technologies: ['React Native', 'Supabase', 'Stripe', 'Mapbox'],
       github: 'https://github.com/jonahortega',
-      demo: 'https://example.com',
-      image: '/greek-life-app.png'
+      demo: 'https://gatedapp.us',
+      previewUrl: 'https://www.gatedapp.us'
     },
     {
       title: 'AUP Student Portal Redesign',
@@ -55,19 +55,31 @@ const Projects = () => {
               whileHover={{ y: -10 }}
             >
               <div className="project-image">
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="project-img"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="project-placeholder" style={{ display: 'none' }}>
-                  <FaCode className="placeholder-icon" />
-                  <span>Project Image</span>
-                </div>
+                {project.previewUrl ? (
+                  <iframe
+                    src={project.previewUrl}
+                    title={`${project.title} preview`}
+                    className="project-preview-iframe"
+                    loading="lazy"
+                    tabIndex={-1}
+                  />
+                ) : (
+                  <>
+                    <img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="project-img"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextSibling.style.display = 'flex';
+                      }}
+                    />
+                    <div className="project-placeholder" style={{ display: 'none' }}>
+                      <FaCode className="placeholder-icon" />
+                      <span>Project Image</span>
+                    </div>
+                  </>
+                )}
                 <div className="project-overlay">
                   <div className="project-links">
                     <a

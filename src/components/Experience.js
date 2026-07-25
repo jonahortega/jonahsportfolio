@@ -19,7 +19,7 @@ const Experience = () => {
     },
     {
       title: 'Founder',
-      organization: 'Greek Life LLC',
+      organization: 'The Greak Life Corp.',
       location: 'Remote/Paris, FR',
       period: 'Sep 2024 – Present',
       description: 'Leading full development of a campus engagement mobile app using React Native, Supabase, Stripe, and Mapbox. Building a multi-campus social platform for fraternities, sororities, and clubs.',

@@ -540,8 +540,9 @@ const Body = () => {
                     className="menu-option"
                     whileHover={{ scale: 1.05, x: 10 }}
                     whileTap={{ scale: 0.95 }}
+                    onClick={() => window.open('https://gatedapp.us', '_blank', 'noopener,noreferrer')}
                   >
-                    <span className="menu-text">Greek Life App</span>
+                    <span className="menu-text">Gated</span>
                   </motion.div>
                   <motion.div
                     className="menu-option"
