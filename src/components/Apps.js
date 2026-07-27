@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaEnvelope, FaCode, FaProjectDiagram, FaUser } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaProjectDiagram, FaUser } from 'react-icons/fa';
 import './Apps.css';
 
 const Apps = ({ onViewChange }) => {

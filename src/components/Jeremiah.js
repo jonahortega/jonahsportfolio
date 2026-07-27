@@ -1,10 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
-import { KHR_materials_pbrSpecularGlossiness } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { AnimationMixer } from 'three';
 import './Jeremiah.css';
 
@@ -19,7 +16,8 @@ const Jeremiah = ({ onViewChange }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (!mountRef.current) return;
+    const mount = mountRef.current;
+    if (!mount) return;
 
     // Scene setup
     const scene = new THREE.Scene();
@@ -28,7 +26,7 @@ const Jeremiah = ({ onViewChange }) => {
 
     const camera = new THREE.PerspectiveCamera(
       50,
-      mountRef.current.clientWidth / mountRef.current.clientHeight,
+      mount.clientWidth / mount.clientHeight,
       0.1,
       1000
     );
@@ -36,14 +34,14 @@ const Jeremiah = ({ onViewChange }) => {
     cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    const width = mountRef.current.clientWidth;
-    const height = mountRef.current.clientHeight;
+    const width = mount.clientWidth;
+    const height = mount.clientHeight;
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Cap at 2 for mobile performance
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const canvas = renderer.domElement;
-    mountRef.current.appendChild(canvas);
+    mount.appendChild(canvas);
     rendererRef.current = renderer;
     
     // Make canvas pointer-events enabled
@@ -97,7 +95,7 @@ const Jeremiah = ({ onViewChange }) => {
         
         // Load headshot texture for computer screen and replace blinn4 material
         const textureLoader = new THREE.TextureLoader();
-        const headshotTexture = textureLoader.load(
+        textureLoader.load(
           '/models/hack/textures/JonahHeadshot.jpeg',
           (texture) => {
             // Configure texture
@@ -322,7 +320,6 @@ const Jeremiah = ({ onViewChange }) => {
     // Raycasting for screen clicks - only on the computer screen (blinn4 material)
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
-    let screenMeshes = [];
     
     const handleClick = (event) => {
       if (!onViewChange || !modelRef.current) return;
@@ -400,9 +397,9 @@ const Jeremiah = ({ onViewChange }) => {
 
     // Handle resize (including mobile orientation changes)
     const handleResize = () => {
-      if (!mountRef.current) return;
-      const width = mountRef.current.clientWidth;
-      const height = mountRef.current.clientHeight;
+      if (!mount) return;
+      const width = mount.clientWidth;
+      const height = mount.clientHeight;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Cap at 2 for performance
@@ -416,9 +413,9 @@ const Jeremiah = ({ onViewChange }) => {
     window.addEventListener('orientationchange', handleOrientationChange);
 
     return () => {
-      if (mountRef.current && renderer.domElement) {
+      if (mount && renderer.domElement) {
         renderer.domElement.removeEventListener('click', handleClick);
-        mountRef.current.removeChild(renderer.domElement);
+        mount.removeChild(renderer.domElement);
       }
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleOrientationChange);
@@ -427,6 +424,7 @@ const Jeremiah = ({ onViewChange }) => {
       }
       renderer.dispose();
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import './App.css';
-import Hero from './components/Hero';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Apps from './components/Apps';
